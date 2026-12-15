@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameVault | Jocuri Digitale</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">GAME<span>VAULT</span></div>
+
+    <nav>
+        <a href="#">Acasă</a>
+        <a href="#games">Jocuri</a>
+        <a href="#offers">Oferte</a>
+    </nav>
+
+    <button class="cart" onclick="showCart()">
+        🛒 Coș (<span id="cart-count">0</span>)
+    </button>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="tag">ULTIMELE OFERTE GAMING</p>
+        <h1>LEVEL UP<br>YOUR GAME.</h1>
+        <p>Descoperă cele mai bune jocuri digitale la prețuri excelente.</p>
+        <a href="#games" class="main-btn">Explorează jocurile</a>
+    </div>
+</section>
+
+<section class="games-section" id="games">
+    <div class="section-title">
+        <div>
+            <p class="tag">COLECȚIA NOASTRĂ</p>
+            <h2>Jocuri populare</h2>
+        </div>
+
+        <input type="text" id="search"
+        placeholder="Caută un joc..."
+        oninput="searchGames()">
+    </div>
+
+    <div class="filters">
+        <button onclick="filterGames('all')">Toate</button>
+        <button onclick="filterGames('Action')">Action</button>
+        <button onclick="filterGames('RPG')">RPG</button>
+        <button onclick="filterGames('Sport')">Sport</button>
+        <button onclick="filterGames('Adventure')">Adventure</button>
+    </div>
+
+    <div class="games-grid" id="games-container"></div>
+</section>
+
+<section class="offers" id="offers">
+    <h2>GAMEVAULT DEALS</h2>
+    <p>Jocuri excelente. Prețuri incredibile.</p>
+</section>
+
+<footer>
+    <div class="logo">GAME<span>VAULT</span></div>
+    <p>© 2026 GameVault. Toate drepturile rezervate.</p>
+    <p>Contact: contact@gamevault.ro</p>
+</footer>
+
+<div class="cart-modal" id="cart-modal">
+    <div class="cart-content">
+        <button class="close" onclick="closeCart()">✕</button>
+        <h2>Coșul tău</h2>
+        <div id="cart-items"></div>
+        <h3>Total: <span id="total">0</span> €</h3>
+        <button class="main-btn" onclick="checkout()">Finalizează comanda</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
